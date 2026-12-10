@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $k$, define the sloping binary number $s(k)$ (OEIS A102370) by\n$$\ns(k)=k+\\sum_{m=1}^{k+1}\n\\begin{cases}\n2^m & \\text{if } (k+m)\\bmod 2^m=0,\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "sloping-binary-definition",
+      "lean_fragment": "  let s : ℕ → ℕ := fun k =>\n    k + ∑ m ∈ Finset.Icc 1 (k + 1), if (k + m) % 2 ^ m = 0 then 2 ^ m else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the integers $k$ satisfying $s(k)=k+2$",
+      "id": "selection",
+      "lean_fragment": "let selected : ℕ → Prop := fun k => s k = k + 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in increasing order as $k_0,k_1,k_2,\\ldots$ and put $A(i)=k_i\\bmod 4$.",
+      "id": "increasing-order-and-modulo-four",
+      "lean_fragment": "let a : ℕ → ℕ := fun i => Nat.nth selected i % 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The one-based OEIS term is $a(n)=A(n-1)$ for $n\\ge 1$.",
+      "id": "oeis-index-offset",
+      "lean_fragment": "  let a : ℕ → ℕ := fun i => Nat.nth selected i % 4\n  ∀ i : ℕ, a (i + 43) = a i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Remainders are the least nonnegative residues.",
+      "id": "least-nonnegative-remainders",
+      "lean_fragment": "    k + ∑ m ∈ Finset.Icc 1 (k + 1), if (k + m) % 2 ^ m = 0 then 2 ^ m else 0\n  let selected : ℕ → Prop := fun k => s k = k + 2\n  let a : ℕ → ℕ := fun i => Nat.nth selected i % 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the period-$43$ identity\n$$\nA(i+43)=A(i)\n$$\nhold for every nonnegative integer $i$?",
+      "id": "universal-period-43",
+      "lean_fragment": "∀ i : ℕ, a (i + 43) = a i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6d30c929fb45ce90343127706ad2b63a66b4dff9",
+  "reading": {
+    "en": {
+      "contribution": "The formal target defines the sloping binary sequence, selects the required increasing list, reduces the entries modulo four and states the universal period assertion in zero-based indexing.",
+      "credit": "Benoit Cloitre and Philippe Deléham authored the A103585 entry. Ralf Stephan proposed the period on May 18, 2007. The fixed counterexample is due to the TrureTuring contributors.",
+      "motivation": "Stephan observed an apparent repetition in the two-valued OEIS sequence A103585. A period of 43 would make every entry determined by the first 43 terms.",
+      "statement": "For each nonnegative integer $k$, define the sloping binary number $s(k)$ (OEIS A102370) by\n$$\ns(k)=k+\\sum_{m=1}^{k+1}\n\\begin{cases}\n2^m & \\text{if } (k+m)\\bmod 2^m=0,\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$\nList the integers $k$ satisfying $s(k)=k+2$ in increasing order as $k_0,k_1,k_2,\\ldots$ and put $A(i)=k_i\\bmod 4$. The one-based OEIS term is $a(n)=A(n-1)$ for $n\\ge 1$.\n\nDoes the period-$43$ identity\n$$\nA(i+43)=A(i)\n$$\nhold for every nonnegative integer $i$?",
+      "title": "Ralf Stephan’s period-43 conjecture for OEIS A103585"
+    },
+    "zh": {
+      "contribution": "形式化目标用有限和定义斜二进制数，按递增顺序枚举满足筛选条件的自然数，再取其模 4 余数，并用从零开始的下标表述周期断言。",
+      "credit": "Benoit Cloitre 与 Philippe Deléham 编写了 A103585 条目。Ralf Stephan 于 2007 年 5 月 18 日提出周期猜想，固定反例归功于 TrureTuring 贡献者。",
+      "motivation": "Ralf Stephan 在 OEIS 的两值数列 A103585 中观察到似乎重复的模式。若 43 是周期，前 43 项就能确定整个数列。",
+      "statement": "对每个非负整数 $k$，定义斜二进制数 $s(k)$（OEIS A102370）为\n$$\ns(k)=k+\\sum_{m=1}^{k+1}\n\\begin{cases}\n2^m & (k+m)\\bmod 2^m=0,\\\\\n0 & \\text{其余情形}.\n\\end{cases}\n$$\n将满足 $s(k)=k+2$ 的整数 $k$ 按递增顺序排列为 $k_0,k_1,k_2,\\ldots$，令 $A(i)=k_i\\bmod 4$。OEIS 从 $1$ 开始编号，当 $n\\ge 1$ 时，第 $n$ 项为 $a(n)=A(n-1)$。\n\n等式\n$$\nA(i+43)=A(i)\n$$\n是否对每个非负整数 $i$ 都成立？",
+      "title": "Ralf Stephan 的 OEIS A103585 周期 43 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-100055-2E5A-oeis-a103585-period-43",
+  "review_scope": {
+    "boundary_cases": "The sum at k = 0 contains m = 1, and k = 0 fails the selector. The first selected k is 1, and the first published OEIS term corresponds to i = 0.",
+    "correspondence": {
+      "conclusion": "The target asks whether the equality A(i + 43) = A(i) holds at every natural i, the positive form of the proposed period.",
+      "correspondence": "The frozen Lean expressions for s, selected and a match the finite sum, selector and zero-based increasing enumeration modulo 4. The one-based OEIS labels differ by one.",
+      "definitions": "The A102370 finite conditional sum defines s. The A103585 selector is s(k) = k + 2, and the ordered selected integers are reduced modulo 4.",
+      "hypotheses": "The construction uses natural k and natural zero-based indices, with least nonnegative remainders. OEIS one-based labels start at 1.",
+      "reviewer": "site-review-UB15p5gOz9_eDCCg_6oEFOF3HgJLe_caOMKkcTx04QQ",
+      "scope": "The target records the full period-43 assertion in the May 2007 comment. The self-contained construction question appears in the preceding COMMENTS entry and has its own scope.",
+      "source_statement": "OEIS A103585 COMMENTS records Stephan’s May 18, 2007 sentence “Sequence appears to have period 43.” The NAME, OFFSET and EXAMPLE specify the underlying sequence."
+    },
+    "dependencies": "The source sequence is identified by the OEIS NAME, OFFSET and EXAMPLE and the finite A102370 formula recorded in the archive. The Lean target uses Mathlib natural arithmetic, Finset.Icc, and Nat.nth.",
+    "domains": "The input k and internal index i range over natural numbers including zero. The OEIS label n is positive and equals i + 1. All moduli are positive.",
+    "nonvacuity": "Every k of the form 2^r minus 1 for r at least 1 is selected. Only m = 1 contributes to the sum, so the increasing enumeration has an entry at every index.",
+    "preparer": "site-publication-6d30c929fb45ce90343127706ad2b63a66b4dff9",
+    "reviewer": "site-review-UB15p5gOz9_eDCCg_6oEFOF3HgJLe_caOMKkcTx04QQ",
+    "source_sha256": "29a280e85a32932cdd7dcda5967cfadfddba0ef59474a69bf82982e1c001366b",
+    "target_digest": "4ce04e0b0b8edc58e7589e3f2524283db4d6e7badd567918aaabd395656ca1c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ralf Stephan"
+    ],
+    "locator": "OEIS A103585, COMMENTS (%C), Ralf Stephan’s comment dated May 18, 2007, “Sequence appears to have period 43.”",
+    "path": "README.md",
+    "prior_credit": "TrureTuring contributors refute the full period-43 claim in D5.S0.Certificates.StephanSlopingBinaryPeriodRefutation.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The counterexample is a(129) = 3 and a(172) = 1, with the indices 43 apart.",
+    "revision": "6d30c929fb45ce90343127706ad2b63a66b4dff9",
+    "sha256": "29a280e85a32932cdd7dcda5967cfadfddba0ef59474a69bf82982e1c001366b"
+  },
+  "source_digest": "29a280e85a32932cdd7dcda5967cfadfddba0ef59474a69bf82982e1c001366b",
+  "sources": {
+    "README.md": {
+      "sha256": "29a280e85a32932cdd7dcda5967cfadfddba0ef59474a69bf82982e1c001366b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let s : ℕ → ℕ := fun k =>\n    k + ∑ m ∈ Finset.Icc 1 (k + 1), if (k + m) % 2 ^ m = 0 then 2 ^ m else 0\n  let selected : ℕ → Prop := fun k => s k = k + 2\n  let a : ℕ → ℕ := fun i => Nat.nth selected i % 4\n  ∀ i : ℕ, a (i + 43) = a i\n",
+    "state": "preparing",
+    "target_digest": "4ce04e0b0b8edc58e7589e3f2524283db4d6e7badd567918aaabd395656ca1c2"
+  },
+  "target_id": "proposition"
+}

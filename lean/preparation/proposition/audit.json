@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 0 the interval is the singleton {1}. Its contribution is zero because 1 has residue 1 modulo 2.",
+      "clause": "sloping-binary-definition",
+      "conclusion": "Adding the conditional sum to k defines the natural-valued sloping binary term s(k) used by the selection predicate.",
+      "definitions": "Each summand is 2 to the power m when k + m is divisible by 2 to the power m, and it is zero in every other case.",
+      "dependencies": "Lean uses Finset.Icc for inclusive endpoints and natural exponentiation and remainder for the guard. The pinned upstream s uses the same expression.",
+      "hypotheses": "The definition uses k at least zero and positive moduli supplied by powers of two. Both conditions follow directly from the displayed domain and bounds.",
+      "nonvacuity": "The finite sum is defined at every k. Its upper bound also retains every possible nonzero summand since 2^m > k + m for m > k + 1.",
+      "quantifiers": "The function s is defined on every natural k, and the finite summation uses each natural m from 1 through k + 1 inclusive.",
+      "scope_and_credit": "This formula defines A102370 as used by the A103585 entry. The archive records the finite form, and the period conjecture is attributed to Stephan.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain contains zero, which fails the selection equality because s(0) is zero. The example in the entry starts at k = 1.",
+      "clause": "selection",
+      "conclusion": "The predicate selects k itself for the subsequent enumeration and reduction. Its truth is determined by equality with k + 2.",
+      "definitions": "Selected indices satisfy s(k) = k + 2, corresponding to the exact quotient (A102370(k) minus k) divided by 2 being 1 in the OEIS NAME.",
+      "dependencies": "The predicate depends on the already defined s and natural addition and equality. The pinned predicate P is the same equation with the pinned s.",
+      "hypotheses": "The conditional sum is nonnegative and even since m starts at 1. The subtraction in the source is therefore nonnegative, and the division is exact.",
+      "nonvacuity": "The first selected integer is 1, as recorded in the OEIS example. The sequence of selected integers also contains 2^r minus 1 for every r at least 1.",
+      "quantifiers": "The predicate is applied to each natural k, with k ranging over the domain of the preceding definition of s.",
+      "scope_and_credit": "The selection rule comes from A103585 NAME and EXAMPLE. Cloitre and Deléham are credited for the sequence, and Stephan is credited for the period claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero takes the first selected k, namely 1. The next selected integers 3 and 7 give residues 3 and 3 in their original order.",
+      "clause": "increasing-order-and-modulo-four",
+      "conclusion": "The output at each index is the residue of that selected k. Distinct selected indices can give the same residue, as in the source example.",
+      "definitions": "Nat.nth selected i supplies the zero-based increasing enumeration denoted by k_i. Its least nonnegative residue modulo 4 gives A(i).",
+      "dependencies": "This is natural order enumeration followed by natural remainder. The pinned upstream A uses Nat.nth P i % 4 with the same selector.",
+      "hypotheses": "The selection predicate and the standard order on the naturals fix the order before reduction. The residue modulus is the positive constant 4.",
+      "nonvacuity": "There are infinitely many selected values. For k = 2^r minus 1 with r at least 1, the m = 1 term contributes 2. For 2 at most m at most r the residue is m minus 1, and for m > r the sum k + m is smaller than 2^m.",
+      "quantifiers": "For every natural output index i, the enumeration takes the selected natural k with exactly i selected naturals below it.",
+      "scope_and_credit": "The increasing list and reduction express the OEIS NAME and EXAMPLE and fix the sequence to which Stephan refers in the COMMENTS.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first OEIS term has n = 1 and corresponds to Lean index zero. The displayed formula uses the positive-index domain throughout.",
+      "clause": "oeis-index-offset",
+      "conclusion": "The term at OEIS index n is the value at Lean index n minus 1. Increasing either index by 43 gives the same shift of positions.",
+      "definitions": "The manuscript writes a(n) for the one-based OEIS term and A(i) for the zero-based value represented by the Lean local function a.",
+      "dependencies": "The coordinate bridge uses Nat.nth starting at index zero. The target formula quantifies directly over that zero-based natural index.",
+      "hypotheses": "The condition n at least 1 makes n minus 1 a natural index. The offset concerns labeling and adds no premise to the Lean proposition.",
+      "nonvacuity": "The OEIS OFFSET starts at 1, and the increasing selected list has an entry at every natural index, so the change of coordinates covers all its terms.",
+      "quantifiers": "The OEIS term number n ranges over the positive integers, in bijection with Lean indices i ranging over the naturals via n = i + 1.",
+      "scope_and_credit": "The one-based coordinate is fixed by OEIS A103585 OFFSET. TrureTuring reports indices 129 and 172 in that notation for Lean indices 128 and 171.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest guard modulus is 2, and the output modulus is 4. An exactly divisible input gives remainder zero in either position.",
+      "clause": "least-nonnegative-remainders",
+      "conclusion": "A zero remainder in the guard therefore means divisibility, and the output of the sequence lies between zero and 3 inclusive.",
+      "definitions": "Natural remainder returns the representative between zero inclusive and the modulus exclusive, both for powers of two and for 4.",
+      "dependencies": "Both operations are Lean natural remainder. The same convention occurs in the pinned upstream definitions of s and A.",
+      "hypotheses": "The relevant moduli are 2^m for an index m at least 1, and the constant 4. Their positivity follows without an extra premise.",
+      "nonvacuity": "Both remainder operations have a unique representative on every input because their moduli are positive. They apply to the first term as well as later terms.",
+      "quantifiers": "At each term of the finite sum and at each sequence index, the remainders use positive moduli on natural inputs.",
+      "scope_and_credit": "This convention makes precise the ordinary modular arithmetic in the A102370 construction and the A103585 NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = 0 the equality compares zero-based indices 43 and 0, corresponding to OEIS terms 44 and 1. Every subsequent index is included.",
+      "clause": "universal-period-43",
+      "conclusion": "Equality after a shift of exactly 43 is the positive registered proposition. The fixed upstream result supplies its negation.",
+      "definitions": "Both sides use the same selected sequence reduced modulo 4. The left index is i + 43 and the right index is i.",
+      "dependencies": "The target expands the definitions s, selected and a inside the positive universal claim. The pinned claim expresses that same equality with named definitions.",
+      "hypotheses": "The source has no eventual cutoff or further hypothesis. The quantifier covers every index of the sequence, including the first.",
+      "nonvacuity": "Each comparison is between defined entries of the increasing enumeration. In particular both entries cited by the upstream refutation have identified ranks.",
+      "quantifiers": "The equality is asserted for every natural index i. Substituting n = i + 1 recovers the assertion for every positive OEIS term number.",
+      "scope_and_credit": "Ralf Stephan proposed the period in his May 18, 2007 OEIS comment. The fixed TrureTuring theorem gives the counterexample to that claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "644572e0c7b47740ca7f9c5f3a21b4df542b59d76f150ab57a1a521bbbb18356",
+  "repository": "lean4human/L4H-20261210-100055-2E5A-oeis-a103585-period-43",
+  "reviewer_operation": "site-review-UB15p5gOz9_eDCCg_6oEFOF3HgJLe_caOMKkcTx04QQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete period assertion is the second COMMENTS item in the fixed A103585 text. The NAME gives the defining selector and reduction, the OFFSET and EXAMPLE identify the indexing and order, and the archived A102370 formula gives the finite sum used in the manuscript. The frozen statement includes each of these pieces and quantifies over all indices. The first COMMENTS item asks for a self-contained construction and has a separate source coordinate. The 2005 JIS article appears as background in LINKS. The fixed Lean result addresses the May 2007 assertion in the negative direction.",
+  "source_digest": "29a280e85a32932cdd7dcda5967cfadfddba0ef59474a69bf82982e1c001366b",
+  "target_id": "proposition"
+}
