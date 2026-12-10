@@ -24,6 +24,30 @@
           "value": "若 43 是该数列的周期，A103585 的所有项都可由前 43 项确定。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum at k = 0 contains m = 1, and k = 0 fails the selector. The first selected k is 1, and the first published OEIS term corresponds to i = 0.",
+        "correspondence": {
+          "conclusion": "The target asks whether the equality A(i + 43) = A(i) holds at every natural i, the positive form of the proposed period.",
+          "correspondence": "The frozen Lean expressions for s, selected and a match the finite sum, selector and zero-based increasing enumeration modulo 4. The one-based OEIS labels differ by one.",
+          "definitions": "The A102370 finite conditional sum defines s. The A103585 selector is s(k) = k + 2, and the ordered selected integers are reduced modulo 4.",
+          "hypotheses": "The construction uses natural k and natural zero-based indices, with least nonnegative remainders. OEIS one-based labels start at 1.",
+          "reviewer": "site-review-UB15p5gOz9_eDCCg_6oEFOF3HgJLe_caOMKkcTx04QQ",
+          "scope": "The target records the full period-43 assertion in the May 2007 comment. The self-contained construction question appears in the preceding COMMENTS entry and has its own scope.",
+          "source_statement": "OEIS A103585 COMMENTS records Stephan’s May 18, 2007 sentence “Sequence appears to have period 43.” The NAME, OFFSET and EXAMPLE specify the underlying sequence."
+        },
+        "dependencies": "The source sequence is identified by the OEIS NAME, OFFSET and EXAMPLE and the finite A102370 formula recorded in the archive. The Lean target uses Mathlib natural arithmetic, Finset.Icc, and Nat.nth.",
+        "domains": "The input k and internal index i range over natural numbers including zero. The OEIS label n is positive and equals i + 1. All moduli are positive.",
+        "evidence": {
+          "audit_sha256": "a6bc15f1531f0385f139760aa12489b1f4db05244097d67854c1f64bec2b31a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "644572e0c7b47740ca7f9c5f3a21b4df542b59d76f150ab57a1a521bbbb18356"
+        },
+        "nonvacuity": "Every k of the form 2^r minus 1 for r at least 1 is selected. Only m = 1 contributes to the sum, so the increasing enumeration has an entry at every index.",
+        "preparer": "site-publication-6d30c929fb45ce90343127706ad2b63a66b4dff9",
+        "reviewer": "site-review-UB15p5gOz9_eDCCg_6oEFOF3HgJLe_caOMKkcTx04QQ",
+        "source_sha256": "29a280e85a32932cdd7dcda5967cfadfddba0ef59474a69bf82982e1c001366b",
+        "target_digest": "4ce04e0b0b8edc58e7589e3f2524283db4d6e7badd567918aaabd395656ca1c2"
+      },
       "source": {
         "authors": [
           "Ralf Stephan"
@@ -34,7 +58,7 @@
         "revision": "6d30c929fb45ce90343127706ad2b63a66b4dff9",
         "sha256": "29a280e85a32932cdd7dcda5967cfadfddba0ef59474a69bf82982e1c001366b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4ce04e0b0b8edc58e7589e3f2524283db4d6e7badd567918aaabd395656ca1c2"
     }
   }
