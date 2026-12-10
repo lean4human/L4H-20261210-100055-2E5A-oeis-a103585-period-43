@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-100055-2E5A-oeis-a103585-period-43",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $k$, define the sloping binary number $s(k)$ (OEIS A102370) by\n$$\ns(k)=k+\\sum_{m=1}^{k+1}\n\\begin{cases}\n2^m & \\text{if } (k+m)\\bmod 2^m=0,\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$\nList the integers $k$ satisfying $s(k)=k+2$ in increasing order as $k_0,k_1,k_2,\\ldots$ and put $A(i)=k_i\\bmod 4$. The one-based OEIS term is $a(n)=A(n-1)$ for $n\\ge 1$.\n\nDoes the period-$43$ identity\n$$\nA(i+43)=A(i)\n$$\nhold for every nonnegative integer $i$?",
+          "title": "Ralf Stephan’s period-43 conjecture for OEIS A103585",
+          "value": "If 43 is a period, the first 43 terms determine every term of A103585."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $k$，定义斜二进制数 $s(k)$（OEIS A102370）为\n$$\ns(k)=k+\\sum_{m=1}^{k+1}\n\\begin{cases}\n2^m & (k+m)\\bmod 2^m=0,\\\\\n0 & \\text{其余情形}.\n\\end{cases}\n$$\n将满足 $s(k)=k+2$ 的整数 $k$ 按递增顺序排列为 $k_0,k_1,k_2,\\ldots$，令 $A(i)=k_i\\bmod 4$。OEIS 从 $1$ 开始编号，当 $n\\ge 1$ 时，第 $n$ 项为 $a(n)=A(n-1)$。\n\n等式\n$$\nA(i+43)=A(i)\n$$\n是否对每个非负整数 $i$ 都成立？",
+          "title": "Ralf Stephan 的 OEIS A103585 周期 43 猜想",
+          "value": "若 43 是该数列的周期，A103585 的所有项都可由前 43 项确定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ralf Stephan"
+        ],
+        "locator": "OEIS A103585, COMMENTS (%C), Ralf Stephan’s comment dated May 18, 2007, “Sequence appears to have period 43.”",
+        "path": "README.md",
+        "prior_credit": "TrureTuring contributors refute the full period-43 claim in D5.S0.Certificates.StephanSlopingBinaryPeriodRefutation.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The counterexample is a(129) = 3 and a(172) = 1, with the indices 43 apart.",
+        "revision": "6d30c929fb45ce90343127706ad2b63a66b4dff9",
+        "sha256": "29a280e85a32932cdd7dcda5967cfadfddba0ef59474a69bf82982e1c001366b"
+      },
+      "state": "preparing",
+      "target_digest": "4ce04e0b0b8edc58e7589e3f2524283db4d6e7badd567918aaabd395656ca1c2"
+    }
+  }
 }
